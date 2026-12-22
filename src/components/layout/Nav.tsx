@@ -27,7 +27,6 @@ export default function Nav() {
       <nav aria-label="Primary">
         <ul>
           <li><Link to={to('work')}>{t.nav.work}</Link></li>
-          <li><Link to={to('security')}>{t.nav.security}</Link></li>
           <li><Link to={to('awards')}>{t.nav.awards}</Link></li>
           <li><Link to={to('contact')}>{t.nav.contact}</Link></li>
         </ul>

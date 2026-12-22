@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Nav from '@/components/layout/Nav';
 import Footer from '@/components/layout/Footer';
+import Backdrop from '@/components/layout/Backdrop';
 import HomePage from '@/pages/HomePage';
 import ProjectPage from '@/pages/ProjectPage';
 
@@ -25,6 +26,7 @@ export default function App() {
   return (
     <>
       <ScrollManager />
+      <Backdrop />
       <Nav />
       <Routes>
         <Route path="/" element={<HomePage />} />

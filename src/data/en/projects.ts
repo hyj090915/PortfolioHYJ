@@ -30,7 +30,7 @@ export const PROJECTS_EN: Project[] = [
     peek: { k: "TROUBLE 01", v: "nginx logs hit 22GB and filled the disk → logrotate + 90-day retention", t: "2026.06 ~ live · on Google Play" },
     lead: "A service for merit and demerit points, notices, and home-leave schedules at the Gyeongbuk Software Meister High School dorm, on the web and in a mobile app.",
     overview: [
-      "Dorm points, notices, and home-leave schedules, managed on the web and in a mobile app. I handled everything from planning and design to the frontend, backend, app, and infrastructure, and I still run it.",
+      "I handled everything from planning and design to the frontend, backend, app, and infrastructure, and I still run it.",
       "Launch was not the end of the work. While running it, I dealt with a disk outage, bot traffic, and a security incident. After deployment I took on log management, bot blocking, and account security alongside new features.",
     ],
     image: { src: gbsw.image!.src, alt: "GBSW Dorm notice board on the PC web and the mobile app", caption: "Dorm notices · web and mobile app" },

@@ -5,15 +5,13 @@ export default function ContactSection() {
   const t = useT();
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
-      <p className="kicker">{t.contact.kicker}</p>
-      <h2 id="contact-title">{t.contact.title}</h2>
-      <p className="contact-body">{t.contact.body}</p>
-      <div className="contact-actions">
-        <a className="btn btn-primary" href={`mailto:${p.email}`}>{p.email}</a>
+      <h2 id="contact-title" className="contact-title">{t.contact.title}</h2>
+      <a className="btn btn-primary" href={`mailto:${p.email}`}>{p.email}</a>
+      <p className="contact-links">
         {p.links.map(([label, href]) => (
-          <a key={label} className="btn btn-secondary" href={href} target="_blank" rel="noreferrer">{label}</a>
+          <a key={label} href={href} target="_blank" rel="noreferrer">{label}</a>
         ))}
-      </div>
+      </p>
     </section>
   );
 }

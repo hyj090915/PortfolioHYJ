@@ -67,7 +67,6 @@ export default function ScreenGallery({ screens, projectTitle }: Props) {
 
   return (
     <div className="screen-gallery">
-      <p className="screen-intro">{g.intro}</p>
       <div className="screen-selector" aria-label={g.selector(projectTitle)}>
         {screens.map((item, index) => (
           <button
@@ -97,13 +96,11 @@ export default function ScreenGallery({ screens, projectTitle }: Props) {
           <span className="screen-expand" aria-hidden="true">{g.expand} <span>↗</span></span>
         </button>
         <div className="screen-copy" aria-live="polite" aria-atomic="true">
-          <div className="screen-kicker"><span>{screen.category}</span><span>{count}</span></div>
           <h3>{screen.title}</h3>
           <p>{screen.description}</p>
           <div className="screen-detail"><h4>{g.point}</h4><p>{screen.detail}</p></div>
           <div className="screen-navigation" aria-label={g.nav}>
             <button type="button" onClick={() => select(selected - 1)} aria-label={g.prevScreen}>←</button>
-            <span>{g.position(selected + 1, screens.length)}</span>
             <button type="button" onClick={() => select(selected + 1)} aria-label={g.nextScreen}>→</button>
           </div>
         </div>
