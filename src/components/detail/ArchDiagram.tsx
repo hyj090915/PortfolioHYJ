@@ -48,7 +48,7 @@ export default function ArchDiagram({ arch }: { arch: Architecture }) {
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const pktRefs = useRef<(SVGCircleElement | null)[]>([]);
   useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 800px)');
+    const mobile = window.matchMedia('(max-width: 760px)');
     let raf = 0;
     const syncAnimation = () => {
       cancelAnimationFrame(raf);

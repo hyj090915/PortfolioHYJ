@@ -1,11 +1,11 @@
 /**
  * 한국어 / 영어 전환 스토어.
- * - 초기값: localStorage → 없으면 한국어
+ * - 초기값: localStorage → 없으면 영어 (기본 언어)
  * - 바꾸면 <html lang>, 문서 제목 갱신, 선택 기억
  */
 export type Lang = 'ko' | 'en';
 
-const STORAGE_KEY = 'yj-lang';
+const STORAGE_KEY = 'yj-lang-v2';
 const TITLES: Record<Lang, string> = {
   ko: '한예준 — Full-Stack Developer',
   en: 'Yejun Han — Full-Stack Developer',
@@ -18,7 +18,7 @@ function readInitial(): Lang {
   } catch {
     /* 사생활 보호 모드 등 */
   }
-  return 'ko';
+  return 'en';
 }
 
 let current: Lang = readInitial();
