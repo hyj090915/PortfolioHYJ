@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { Project } from '@/types/project';
-import { PROJECTS } from '@/data/projects';
+import { useProjects, useT } from '@/i18n';
 import ArchDiagram from './ArchDiagram';
 import FlowSteps from './FlowSteps';
 import RoleCards from './RoleCards';
@@ -16,8 +16,12 @@ interface Props {
 }
 
 /** 상세 페이지 본문: 헤더 · 개요 · 구조 · 트러블슈팅 · 회고 · 이전/다음 */
-export default function ProjectDetail({ project: p, onClose, onGo }: Props) {
+export default function ProjectDetail({ project, onClose, onGo }: Props) {
   const screensRef = useRef<HTMLElement>(null);
+  const PROJECTS = useProjects();
+  const t = useT();
+  /** 언어를 바꿔도 같은 프로젝트를 현재 언어로 */
+  const p = PROJECTS.find((x) => x.slug === project.slug) ?? project;
   const i = PROJECTS.indexOf(p);
   const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
   const next = PROJECTS[(i + 1) % PROJECTS.length];
@@ -49,19 +53,19 @@ export default function ProjectDetail({ project: p, onClose, onGo }: Props) {
           {hasScreens && <button type="button" className="btn ghost" onClick={() => {
             screensRef.current?.focus({ preventScroll: true });
             screensRef.current?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-          }}>화면 둘러보기 ↓</button>}
+          }}>{t.detail.browseScreens} ↓</button>}
         </div>}
         <TechStack items={p.stack} className="d-stack fade" />
 
         <section className="d-sec fade">
-          <header><b>01</b><h2>개요</h2></header>
+          <header><b>01</b><h2>{t.detail.overview}</h2></header>
           <div className={p.image ? 'd-over' : 'd-over text-only'}>
             <div className="d-overview">
               {p.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
             {p.image && (
               <figure className="d-preview">
-                <a href={p.image.src} target="_blank" rel="noreferrer" aria-label={`${p.title} 화면 크게 보기 (새 탭)`}>
+                <a href={p.image.src} target="_blank" rel="noreferrer" aria-label={t.detail.openImage(p.title)}>
                   <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" />
                 </a>
                 <figcaption><span>{p.image.caption}</span><span aria-hidden="true">↗</span></figcaption>
@@ -78,19 +82,19 @@ export default function ProjectDetail({ project: p, onClose, onGo }: Props) {
           </div>
         </section>
 
-        {hasScreens && <section className="d-sec fade" id="project-screens" ref={screensRef} tabIndex={-1} aria-label="주요 화면">
-          <header><b>02</b><h2>주요 화면</h2><small>{p.screens!.length}장</small></header>
+        {hasScreens && <section className="d-sec fade" id="project-screens" ref={screensRef} tabIndex={-1} aria-label={t.detail.screens}>
+          <header><b>02</b><h2>{t.detail.screens}</h2><small>{t.detail.screensCount(p.screens!.length)}</small></header>
           <ScreenGallery key={p.slug} screens={p.screens!} projectTitle={p.title} />
         </section>}
 
         <section className="d-sec fade">
-          <header><b>{sectionNumber(2)}</b><h2>구조</h2><small>Architecture</small></header>
+          <header><b>{sectionNumber(2)}</b><h2>{t.detail.architecture}</h2><small>Architecture</small></header>
           <ArchDiagram arch={p.arch} />
           {p.roles && <RoleCards roles={p.roles} />}
           {p.flows.map((f) => <FlowSteps key={f.title} flow={f} />)}
           {p.learnings && (
             <div className="d-learning">
-              <h3>구현하며 배운 것</h3>
+              <h3>{t.detail.learnings}</h3>
               <div className="d-learning-grid">
                 {p.learnings.map(([title, body]) => (
                   <article key={title}><h4>{title}</h4><p>{body}</p></article>
@@ -101,12 +105,12 @@ export default function ProjectDetail({ project: p, onClose, onGo }: Props) {
         </section>
 
         <section className="d-sec fade">
-          <header><b>{sectionNumber(3)}</b><h2>트러블슈팅</h2><small>{p.trouble.length}건</small></header>
+          <header><b>{sectionNumber(3)}</b><h2>{t.detail.trouble}</h2><small>{t.detail.troubleCount(p.trouble.length)}</small></header>
           <TroubleList items={p.trouble} />
         </section>
 
         <section className="d-sec fade">
-          <header><b>{sectionNumber(4)}</b><h2>회고</h2></header>
+          <header><b>{sectionNumber(4)}</b><h2>{t.detail.retrospective}</h2></header>
           <div className="d-retrospective">
             {p.retrospective.map(([title, body], index) => (
               <article key={title}>
@@ -118,8 +122,8 @@ export default function ProjectDetail({ project: p, onClose, onGo }: Props) {
         </section>
 
         <nav className="d-next fade">
-          <button onClick={() => onGo(prev.slug)}><small>← 이전</small><strong>{prev.title}</strong></button>
-          <button onClick={() => onGo(next.slug)}><small>다음 →</small><strong>{next.title}</strong></button>
+          <button onClick={() => onGo(prev.slug)}><small>{t.detail.prev}</small><strong>{prev.title}</strong></button>
+          <button onClick={() => onGo(next.slug)}><small>{t.detail.next}</small><strong>{next.title}</strong></button>
         </nav>
       </div>
     </>

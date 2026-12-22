@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { pointer } from '@/lib/pointer';
 import { R, buildMascotBody, type MascotBody } from './body';
 import { createNightcap } from './nightcap';
+import { lang } from '@/lib/lang';
+import { UI } from '@/i18n/ui';
 import { createSweat } from './sweat';
 
 const TAU = Math.PI * 2;
@@ -360,7 +362,7 @@ export class MascotController {
       pant.style.opacity = String(panting ? Math.min(1, (st.tired - 0.35) * 3) : 0);
       pant.style.fontSize = '';
       pant.style.transform = `translate(${sx + 44}px, ${sy - 90 - Math.abs(breath) * 4}px)`;
-      pant.textContent = Math.sin(t * 8.5) > 0 ? '헥' : '헥헥';
+      pant.textContent = Math.sin(t * 8.5) > 0 ? UI[lang.get()].mascot.pantShort : UI[lang.get()].mascot.pantLong;
     }
 
     // 나뭇잎 흔들림

@@ -1,11 +1,13 @@
 import { theme } from '@/lib/theme';
 import { useTheme } from '@/lib/useTheme';
+import { useT } from '@/i18n';
 
 /** 해 ↔ 달로 모핑되는 낮/밤 버튼. 모양 변화는 전부 CSS(toggle.css) */
 export default function DayNightToggle() {
   const night = useTheme() === 'night';
+  const t = useT();
   return (
-    <button className="dn" id="dn" aria-label={night ? '낮으로 전환' : '밤으로 전환'} onClick={theme.toggle}>
+    <button className="dn" id="dn" aria-label={night ? t.dayNight.toDay : t.dayNight.toNight} onClick={theme.toggle}>
       <svg viewBox="0 0 24 24">
         <mask id="dnMask">
           <rect width="24" height="24" fill="#fff" />

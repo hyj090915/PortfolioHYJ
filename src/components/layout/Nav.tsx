@@ -1,4 +1,5 @@
 import DayNightToggle from './DayNightToggle';
+import LangToggle from './LangToggle';
 
 export default function Nav() {
   return (
@@ -9,6 +10,7 @@ export default function Nav() {
       <ul>
         <li><a className="link" href="#projects">Projects</a></li>
         <li><a className="link" href="#contact">Contact</a></li>
+        <li className="keep"><LangToggle /></li>
         <li className="keep"><DayNightToggle /></li>
       </ul>
     </nav>

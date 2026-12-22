@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Architecture } from '@/types/project';
+import { useT } from '@/i18n';
 
 const NODE_W = 160;
 const NODE_H = 64;
@@ -10,6 +11,7 @@ const NODE_H = 64;
  * - 주 경로(main) 위로 파란 점이 요청 방향으로 흐름
  */
 export default function ArchDiagram({ arch }: { arch: Architecture }) {
+  const t = useT();
   const nodes = useMemo(() => arch.nodes.map((n) => ({ w: NODE_W, h: NODE_H, ...n })), [arch]);
   const byId = useMemo(() => Object.fromEntries(nodes.map((n) => [n.id, n])), [nodes]);
   const edges = useMemo(
@@ -82,7 +84,7 @@ export default function ArchDiagram({ arch }: { arch: Architecture }) {
   return (
     <div className={hover ? 'arch focus' : 'arch'} data-arch>
       <div className="arch-mobile">
-        <div className="arch-node-picker" aria-label="아키텍처 노드 선택">
+        <div className="arch-node-picker" aria-label={t.detail.archPicker}>
           {nodes.map((n) => (
             <button key={n.id} type="button" aria-pressed={selected.id === n.id} onClick={() => setSelectedId(n.id)}>
               <i aria-hidden="true" />{n.label}
@@ -101,7 +103,7 @@ export default function ArchDiagram({ arch }: { arch: Architecture }) {
           </ul>
         </div>
       </div>
-      <svg viewBox={`0 0 ${arch.w} ${arch.h}`} role="img" aria-label="아키텍처">
+      <svg viewBox={`0 0 ${arch.w} ${arch.h}`} role="img" aria-label={t.detail.archLabel}>
         {edges.map((e) => (
           <path
             key={`e${e.i}`}

@@ -10,6 +10,7 @@
   .nav a.link { display: grid; place-items: center; min-height: 44px; padding: 8px 10px; font-size: 12px; }
   .nav .dn { width: 44px; height: 44px; margin-left: 2px; border: 1px solid var(--line); border-radius: 50%; }
   .nav .dn svg { width: 21px; height: 21px; }
+  .nav .lang-t { width: 44px; height: 44px; margin-left: 2px; border: 1px solid var(--line); border-radius: 50%; font-size: 12px; }
   section { padding: 0 var(--mobile-gutter); }
   #world { touch-action: manipulation; }
   .cursor, #trail { display: none; }

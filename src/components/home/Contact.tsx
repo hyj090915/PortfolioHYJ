@@ -1,11 +1,13 @@
-import { PROFILE } from '@/data/profile';
+import { useProfile, useT } from '@/i18n';
 
 export default function Contact() {
+  const PROFILE = useProfile();
+  const t = useT();
   return (
     <section className="contact" id="contact">
       <div className="contact-kicker mobile-only">NEXT CHAPTER</div>
-      <h2>같이 굴러갈 팀<br /><em>찾고 있어요.</em></h2>
-      <p className="contact-intro mobile-only">만드는 이야기, 함께할 이야기.<br />편하게 연락 주세요.</p>
+      <h2>{t.contact.titleTop}<br /><em>{t.contact.titleEm}</em></h2>
+      <p className="contact-intro mobile-only">{t.contact.introTop}<br />{t.contact.introBottom}</p>
       <div className="links">
         <a className="btn primary" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
         {PROFILE.links.map(([label, href]) => (
@@ -14,8 +16,8 @@ export default function Contact() {
       </div>
       <div className="mobile-world-stage mobile-only" />
       <footer className="contact-footer mobile-only">
-        <span>계속 배우고, 계속 만드는 한예준.</span>
-        <a href="#top" aria-label="맨 위로 돌아가기">Back to top <span aria-hidden="true">↑</span></a>
+        <span>{t.contact.footer}</span>
+        <a href="#top" aria-label={t.contact.topLabel}>Back to top <span aria-hidden="true">↑</span></a>
       </footer>
     </section>
   );

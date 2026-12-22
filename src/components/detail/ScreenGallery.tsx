@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { ProjectScreen } from '@/types/project';
+import { useT } from '@/i18n';
 
 interface Props {
   screens: ProjectScreen[];
@@ -8,6 +9,8 @@ interface Props {
 }
 
 export default function ScreenGallery({ screens, projectTitle }: Props) {
+  const t = useT();
+  const g = t.gallery;
   const [selected, setSelected] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -64,8 +67,8 @@ export default function ScreenGallery({ screens, projectTitle }: Props) {
 
   return (
     <div className="screen-gallery">
-      <p className="screen-intro">화면마다 담긴 기능과 구현 과정을 살펴보세요.</p>
-      <div className="screen-selector" aria-label={`${projectTitle} 화면 선택`}>
+      <p className="screen-intro">{g.intro}</p>
+      <div className="screen-selector" aria-label={g.selector(projectTitle)}>
         {screens.map((item, index) => (
           <button
             key={item.id}
@@ -86,22 +89,22 @@ export default function ScreenGallery({ screens, projectTitle }: Props) {
         <button
           type="button"
           className={`screen-stage${screen.height > screen.width ? ' is-portrait' : ''}`}
-          aria-label={`${screen.title} 화면 크게 보기`}
+          aria-label={g.enlarge(screen.title)}
           aria-haspopup="dialog"
           onClick={() => { setZoomed(false); setExpanded(true); }}
         >
           <img src={screen.src} alt={`${projectTitle} — ${screen.title}`} width={screen.width} height={screen.height} loading="lazy" decoding="async" />
-          <span className="screen-expand" aria-hidden="true">크게 보기 <span>↗</span></span>
+          <span className="screen-expand" aria-hidden="true">{g.expand} <span>↗</span></span>
         </button>
         <div className="screen-copy" aria-live="polite" aria-atomic="true">
           <div className="screen-kicker"><span>{screen.category}</span><span>{count}</span></div>
           <h3>{screen.title}</h3>
           <p>{screen.description}</p>
-          <div className="screen-detail"><h4>구현 포인트</h4><p>{screen.detail}</p></div>
-          <div className="screen-navigation" aria-label="화면 넘기기">
-            <button type="button" onClick={() => select(selected - 1)} aria-label="이전 화면">←</button>
-            <span>{selected + 1}번째 화면 · 총 {screens.length}개</span>
-            <button type="button" onClick={() => select(selected + 1)} aria-label="다음 화면">→</button>
+          <div className="screen-detail"><h4>{g.point}</h4><p>{screen.detail}</p></div>
+          <div className="screen-navigation" aria-label={g.nav}>
+            <button type="button" onClick={() => select(selected - 1)} aria-label={g.prevScreen}>←</button>
+            <span>{g.position(selected + 1, screens.length)}</span>
+            <button type="button" onClick={() => select(selected + 1)} aria-label={g.nextScreen}>→</button>
           </div>
         </div>
       </div>
@@ -109,7 +112,7 @@ export default function ScreenGallery({ screens, projectTitle }: Props) {
       <dialog
         className={`screen-viewer${zoomed ? ' is-zoomed' : ''}`}
         ref={dialogRef}
-        aria-label={`${projectTitle} 화면 확대 보기`}
+        aria-label={g.viewer(projectTitle)}
         onKeyDown={onViewerKey}
         onCancel={event => { event.preventDefault(); setExpanded(false); }}
         onClose={() => setExpanded(false)}
@@ -118,15 +121,15 @@ export default function ScreenGallery({ screens, projectTitle }: Props) {
         <div className="screen-viewer-content">
           <header className="screen-viewer-header">
             <div aria-live="polite" aria-atomic="true"><span>{projectTitle} · {count}</span><h3>{screen.title}</h3></div>
-            <button type="button" onClick={() => setExpanded(false)} aria-label="확대 보기 닫기" autoFocus>닫기 ×</button>
+            <button type="button" onClick={() => setExpanded(false)} aria-label={g.closeLabel} autoFocus>{g.close}</button>
           </header>
-          <div className="screen-viewer-stage" ref={viewerRef} tabIndex={0} role="region" aria-label="확대 이미지 · 방향키로 이동">
+          <div className="screen-viewer-stage" ref={viewerRef} tabIndex={0} role="region" aria-label={g.stage}>
             {expanded && <img src={screen.src} alt={`${projectTitle} — ${screen.title}`} width={screen.width} height={screen.height} />}
           </div>
           <footer className="screen-viewer-footer">
-            <button type="button" onClick={() => select(selected - 1)} aria-label="확대 보기 이전 화면">← 이전</button>
-            <button type="button" onClick={() => setZoomed(value => !value)} aria-pressed={zoomed}>{zoomed ? '화면에 맞추기' : '원본 크기로 보기'}</button>
-            <button type="button" onClick={() => select(selected + 1)} aria-label="확대 보기 다음 화면">다음 →</button>
+            <button type="button" onClick={() => select(selected - 1)} aria-label={g.prevLabel}>{g.prev}</button>
+            <button type="button" onClick={() => setZoomed(value => !value)} aria-pressed={zoomed}>{zoomed ? g.fit : g.actual}</button>
+            <button type="button" onClick={() => select(selected + 1)} aria-label={g.nextLabel}>{g.next}</button>
           </footer>
         </div>
       </dialog>

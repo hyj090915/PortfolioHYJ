@@ -42,7 +42,7 @@ export const GBSW_SCREENS: ProjectScreen[] = [
   {
     id: 'login', title: '학번으로 로그인', category: 'WEB · 인증',
     description: '학번과 비밀번호로 로그인한 뒤 자신의 역할에 맞는 기숙사 기능을 이용합니다. 서비스의 진입 화면을 한 장의 로그인 폼으로 정리했습니다.',
-    detail: 'JWT 인증과 역할별 API 접근 제어를 구현했습니다. 운영 중 초기 비밀번호 문제가 발생한 뒤에는, 비밀번호 미변경 계정의 API 접근을 서버 필터에서도 차단하도록 보완했습니다.',
+    detail: 'JWT 인증과 역할별 API 접근 제어를 구현했습니다. 운영 중 초기 비밀번호 문제가 발생한 뒤에는, 비밀번호 미변경 계정의 API 접근을 서버 필터에서도 차단하고, 초기 비밀번호는 계정마다 랜덤으로 만들어 문자로 보내도록 바꿨습니다.',
     src: `${base}01-login.webp`, thumbnail: `${base}01-login-thumb.webp`, width: 3024, height: 1648,
   },
   {

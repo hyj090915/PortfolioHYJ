@@ -1,3 +1,4 @@
+import { useT } from '@/i18n';
 interface TechStackProps {
   items: string[];
   className?: string;
@@ -21,11 +22,13 @@ const TECH_ICONS: Record<string, string> = {
   FastAPI: 'fastapi',
   OpenAI: 'openai',
   'Naver 쇼핑 API': 'naver',
+  'Naver Shopping API': 'naver',
 };
 
 export default function TechStack({ items, className = '' }: TechStackProps) {
+  const t = useT();
   return (
-    <ul className={`tech-stack ${className}`.trim()} aria-label="기술 스택">
+    <ul className={`tech-stack ${className}`.trim()} aria-label={t.detail.stackLabel}>
       {items.map((label) => {
         const icon = TECH_ICONS[label];
         return (

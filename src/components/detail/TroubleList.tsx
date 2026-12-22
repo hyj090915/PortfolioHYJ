@@ -1,9 +1,11 @@
 import { Fragment } from 'react';
 import type { Trouble, TroubleRow } from '@/types/project';
+import { useT } from '@/i18n';
 
 function Row({ row: [label, value] }: { row: TroubleRow }) {
+  const t = useT();
   if (value === null) return null;
-  const res = label === '결과' ? 'res' : undefined;
+  const res = label === t.detail.result ? 'res' : undefined;
   return (
     <Fragment>
       <dt className={res}>{label}</dt>
