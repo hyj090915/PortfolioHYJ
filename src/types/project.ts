@@ -28,7 +28,6 @@ export interface Architecture {
   h: number;
   nodes: ArchNode[];
   edges: ArchEdge[];
-  note: string;
 }
 
 /** [제목, 설명, 분기 단계 여부] */

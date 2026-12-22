@@ -86,7 +86,6 @@ export default function ProjectDetail({ project: p, onClose, onGo }: Props) {
         <section className="d-sec fade">
           <header><b>{sectionNumber(2)}</b><h2>구조</h2><small>Architecture</small></header>
           <ArchDiagram arch={p.arch} />
-          <div className="arch-note">{p.arch.note}</div>
           {p.roles && <RoleCards roles={p.roles} />}
           {p.flows.map((f) => <FlowSteps key={f.title} flow={f} />)}
           {p.learnings && (

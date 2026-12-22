@@ -82,7 +82,6 @@ export default function ArchDiagram({ arch }: { arch: Architecture }) {
   return (
     <div className={hover ? 'arch focus' : 'arch'} data-arch>
       <div className="arch-mobile">
-        <p className="arch-mobile-help">노드를 탭해 연결을 살펴보세요 <span>{nodes.length} NODES</span></p>
         <div className="arch-node-picker" aria-label="아키텍처 노드 선택">
           {nodes.map((n) => (
             <button key={n.id} type="button" aria-pressed={selected.id === n.id} onClick={() => setSelectedId(n.id)}>
