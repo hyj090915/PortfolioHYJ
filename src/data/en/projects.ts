@@ -30,12 +30,12 @@ export const PROJECTS_EN: Project[] = [
     peek: { k: "TROUBLE 01", v: "nginx logs hit 22GB and filled the disk → logrotate + 90-day retention", t: "2026.06 ~ live · on Google Play" },
     lead: "A service for merit and demerit points, notices, and home-leave schedules at the Gyeongbuk Software Meister High School dorm, on the web and in a mobile app.",
     overview: [
-      "Dorm points, notices, and home-leave schedules, managed on the web and in a mobile app. I did all of it myself: planning, design, frontend, backend, the app, and infrastructure. I still run it.",
-      "It didn't end at launch. I went through an outage and a security incident while running it. After deployment I handled log management, blocking bot traffic, and account security on top of new features.",
+      "Dorm points, notices, and home-leave schedules, managed on the web and in a mobile app. I handled everything from planning and design to the frontend, backend, app, and infrastructure, and I still run it.",
+      "Launch was not the end of the work. While running it, I dealt with a disk outage, bot traffic, and a security incident. After deployment I took on log management, bot blocking, and account security alongside new features.",
     ],
     image: { src: gbsw.image!.src, alt: "GBSW Dorm notice board on the PC web and the mobile app", caption: "Dorm notices · web and mobile app" },
     retrospective: [
-      ["Running it was harder than building it", "Building features was the easy part. After launch, most of my time went into the server and security."],
+      ["Running it was harder than building it", "Building features turned out to be the smaller part. After launch, most of my time went into the server and security."],
       ["Fitting how the dorm actually works", "I planned features for dorm supervisors too, but their current workflow is complicated, so those never went live. I plan to roll them out after more work."],
       ["Default passwords and request logs", "Giving every account the same default password was my biggest mistake. Now each account gets a random one by text. Because I had request logs in place, I found the cause right away when something went wrong."],
     ],
@@ -70,7 +70,7 @@ export const PROJECTS_EN: Project[] = [
       foot: "If rejected, the requester gets notified · admins can also give points directly, or to many students at once",
     }],
     trouble: [
-      { big: "22GB", cap: "of piled-up nginx logs", title: "Logs filled up the server disk", rows: [
+      { big: "22GB", cap: "nginx logs before cleanup", title: "Logs filled up the server disk", rows: [
         ["Problem", "A few hours after the first deploy, responses got slow. The disk was full."],
         ["Cause", "nginx logs had been piling up with no rotation and reached 22GB."],
         ["Fix", ["Set up logrotate for the nginx logs.", "App request logs are now split by date, gzipped, and kept for 90 days. Once they pass 2GB in total, the oldest go first.", "Moved log writes to @Async so they don't slow down responses. @Async doesn't apply to calls inside the same class, so I moved the logging into its own bean."]],
@@ -80,11 +80,11 @@ export const PROJECTS_EN: Project[] = [
         ["Cause", "Automated scanners flooded the new IP and kept keep-alive connections open."],
         ["Fix", ["Put the Cloudflare proxy in front to hide the server IP and turned on Bot Fight Mode.", "Repeated requests get blocked automatically with nginx rate limiting and fail2ban.", "Cut keepalive_timeout to 3s and keepalive_requests to 50 so connections close sooner."]],
         ["Result", "Bot requests now get filtered at Cloudflare before they reach the server."] ] },
-      { big: "Default PW", cap: "login with an unchanged default password", title: "An account still on its default password was misused", rows: [
+      { big: "PW", cap: "login with an unchanged default password", title: "An account still on its default password was misused", rows: [
         ["Problem", "Someone logged into an account that still had its default password and sent abnormal requests."],
         ["Response", ["Checked the access times and paths in the request logs and shared them with the school.", "Froze student posting during the investigation, then removed the board and complaint features.", "A password-change modal on the frontend could be bypassed with dev tools. I added an account status filter after JWT auth, so the server blocks API access for accounts that haven't changed the default password.", "I also fixed the shared default password. When an account is created or reset, it gets a random 10-character password sent to the owner's phone by text. If the reset text fails to send, it rolls back and keeps the old password."]],
         ["Result", "Every account gets its own random password by text, and accounts that don't change it are blocked on the server."],
-        ["Lesson", ["Security isn't only about holes in the service. People leaving the default password as it is matters just as much.", "The request logs I set up after the disk issue were the most useful thing for finding the cause."]] ] },
+        ["Lesson", ["Security is not only about holes in the code. How people actually use accounts, like never changing a default password, matters just as much.", "The request logs I set up after the disk issue were the most useful thing for finding the cause."]] ] },
     ],
   },
   {
@@ -107,15 +107,15 @@ export const PROJECTS_EN: Project[] = [
     peek: { k: "TROUBLE 01", v: "AI got called again for every conversion of the same article → cache per article · style · level", t: "2026.09 ~ in progress · capstone bronze rebuild" },
     lead: "An app that keeps what a news article says and changes how it reads: a fairy tale, a short story, or summary cards.",
     overview: [
-      "I'm rebuilding our GBSW 2026 capstone bronze prize project as a mobile app. I took the backend and the app, so the same news can be read as a fairy tale, a story, or summary cards.",
+      "I'm rebuilding our GBSW 2026 capstone bronze prize project as a mobile app. I handle all of the development, both backend and app, so the same news can be read as a fairy tale, a story, or summary cards.",
       "When the same article is converted with the same settings, the saved result gets reused. The cache is split by article, style, and level, so the AI only gets called when it has to.",
     ],
     image: { src: news.image!.src, alt: "NewStory app screens: story style, summary cards, and direct conversion", caption: "Story · summary cards · direct conversion" },
     retrospective: [
       ["Keeping the plan and the code in sync", "In v1 I rushed to add features, and the plan and the code drifted apart. For v2 I wrote the spec first, then a detailed plan for each feature before building it."],
-      ["Outside data changes", "Most of the RSS feeds I meant to use had been shut down or moved. Data you don't control can change any time, and I learned that the hard way."],
+      ["Planning for outside data to change", "Most of the RSS feeds I planned to use had been shut down or moved. It showed me that a service built on external data has to expect those sources to change."],
       ["Splitting work by role and issue", "We didn't split the work well at the start, so most of the development landed on one person. Next time I'll split it by role and by issue from day one."],
-      ["Measuring the cache", "I never measured how much the cache actually helped, and I regret that. Checking the effect after building something is part of the job."],
+      ["Measuring the cache", "I didn't measure how much the cache actually cut response time and API cost. Next time I'll measure before and after, so the result is backed by numbers."],
     ],
     meta: [["Period", "2026.09 ~ in progress"], ["Team", "5 people · team lead"], ["Role", "All development (backend · app)"], ["Status", "Rebuild of the GBSW 2026 capstone bronze prize project"]],
     work: [
@@ -143,7 +143,7 @@ export const PROJECTS_EN: Project[] = [
     }],
     trouble: [
       { big: "Once", cap: "AI call per combination", title: "The AI got called again for every conversion of the same article", rows: [
-        ["Problem", "Even for the same article in the same style, every request called the AI again. It was slow and kept costing money."],
+        ["Problem", "Even for the same article in the same style, every request called the AI again. Responses were slow and API costs kept adding up."],
         ["Fix", ["Split the cache table from per-user history. At first the key was article + style, but each level marks a different number of terms, so I added the level to the key.", "The cache is checked before crawling the original. On a hit, the server skips crawling and the AI, saves the user's history, and responds right away.", "If two identical requests arrive at once and hit the UNIQUE constraint, the server reads back the cache that was already saved."]],
         ["Result", "Once an article · style · level combination is converted, it's served without calling the AI."] ] },
       { big: "4 / 5", cap: "RSS sources not working", title: "4 of the 5 news RSS sources were broken", rows: [
@@ -185,15 +185,15 @@ export const PROJECTS_EN: Project[] = [
     ],
     image: { src: aware.image!.src, alt: "AWARE-AI web screen showing recommended products by style", caption: "Style results and product picks" },
     retrospective: [
-      ["First time with FastAPI", "I'd only used Spring Boot before. FastAPI needs almost no setup, so building a single API was much faster."],
+      ["First time with FastAPI", "Before this I had only used Spring Boot. FastAPI needs very little setup, so building a single API was much faster."],
       ["Split routers and services first", "FastAPI doesn't push you into a structure, so everything ended up in one file. Next time I'll start with routers and services split."],
-      ["Check AI output too", "I learned not to trust AI output as it is. Broken formats and mixed-in languages showed up more often than I expected."],
+      ["Check AI output too", "AI output has to be validated like any other external input. Broken formats and mixed-in languages showed up more often than I expected."],
     ],
     learnings: [
       ["Validating responses with Pydantic", "I defined response models as classes and let FastAPI validate them. The JSON from the AI goes through the same models before it reaches the screen. It's like DTOs with @Valid in Spring, with a lot less code."],
       ["Parallel API calls with async/await", "Naver Shopping searches go out together with asyncio.gather, so I don't wait on each keyword one by one. Along the way I learned that def runs in a thread pool and async def runs on the event loop."],
       ["File uploads and image responses", "UploadFile and Form take the photo and the inputs in one request. Generated images aren't saved to disk. They go straight back as a StreamingResponse."],
-      ["Deciding the structure myself", "Little config and few annotations meant I could build APIs fast, and the Python SDKs made the AI parts easy. But there's no Controller · Service · Repository layout by default. I kept putting it off, and one file grew to 993 lines."],
+      ["Deciding the structure myself", "Little config and few annotations meant I could build APIs fast, and the Python SDKs made the AI parts easy. But there is no Controller · Service · Repository layout by default. I put off deciding on one, and a single file grew to 993 lines."],
     ],
     meta: [["Period", "2026.02 ~ 2026.05"], ["Team", "2 people · team lead"], ["Role", "Backend (me) / frontend · deploy (1 teammate)"], ["Shown at", "Seoul AI Expo · admissions fair booth · SILI contest"]],
     work: [

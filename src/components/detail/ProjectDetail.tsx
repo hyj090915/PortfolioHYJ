@@ -88,7 +88,7 @@ export default function ProjectDetail({ project, onClose, onGo }: Props) {
         </section>}
 
         <section className="d-sec fade">
-          <header><b>{sectionNumber(2)}</b><h2>{t.detail.architecture}</h2><small>Architecture</small></header>
+          <header><b>{sectionNumber(2)}</b><h2>{t.detail.architecture}</h2><small>{t.detail.archSmall}</small></header>
           <ArchDiagram arch={p.arch} />
           {p.roles && <RoleCards roles={p.roles} />}
           {p.flows.map((f) => <FlowSteps key={f.title} flow={f} />)}

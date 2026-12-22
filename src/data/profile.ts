@@ -28,9 +28,9 @@ export const PROFILES: Record<Lang, Profile> = {
   },
   en: {
     name: 'Yejun Han',
-    role: 'Full-Stack Developer · Spring',
-    headline: ['Stuck? I learn', 'my way ', 'through.'],
-    intro: 'I started with Spring Boot and picked up Flutter and FastAPI when a project needed them. I deploy what I build and fix what breaks after launch.',
+    role: 'Full-Stack Developer · Spring Boot',
+    headline: ['When I hit a wall,', 'I learn what it ', 'takes.'],
+    intro: 'I build on Spring Boot and pick up what each project needs, like Flutter for mobile and FastAPI for AI services. I deploy my own work and handle the issues that come up in production.',
     email: 'hyj090915@gmail.com',
     links: LINKS,
   },
