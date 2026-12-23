@@ -80,10 +80,10 @@ export const PROJECTS_EN: Project[] = [
         ["Cause", "Automated scanners flooded the new IP and kept keep-alive connections open."],
         ["Fix", ["Put the Cloudflare proxy in front to hide the server IP and turned on Bot Fight Mode.", "Repeated requests get blocked automatically with nginx rate limiting and fail2ban.", "Cut keepalive_timeout to 3s and keepalive_requests to 50 so connections close sooner."]],
         ["Result", "Bot requests now get filtered at Cloudflare before they reach the server."] ] },
-      { big: "PW", cap: "login with an unchanged default password", title: "An account still on its default password was misused", rows: [
+      { big: "56 / 63", cap: "APIs blocked for unchanged passwords", title: "An account still on its default password was misused", rows: [
         ["Problem", "Someone logged into an account that still had its default password and sent abnormal requests."],
         ["Response", ["Checked the access times and paths in the request logs and shared them with the school.", "Froze student posting during the investigation, then removed the board and complaint features.", "A password-change modal on the frontend could be bypassed with dev tools. I added an account status filter after JWT auth, so the server blocks API access for accounts that haven't changed the default password.", "I also fixed the shared default password. When an account is created or reset, it gets a random 10-character password sent to the owner's phone by text. If the reset text fails to send, it rolls back and keeps the old password."]],
-        ["Result", "Every account gets its own random password by text, and accounts that don't change it are blocked on the server."],
+        ["Result", ["For accounts that haven't changed the default password, the server now blocks 56 of 63 APIs. Only 7, like login and password change, stay open. Before the filter, it blocked 0. (Checked locally by calling every API once)", "The shared default password became a random 10-character one per account, about 3.03 × 10¹⁷ possibilities. An integration test confirms the old password stays if the reset text fails to send."]],
         ["Lesson", ["Security is not only about holes in the code. How people actually use accounts, like never changing a default password, matters just as much.", "The request logs I set up after the disk issue were the most useful thing for finding the cause."]] ] },
     ],
   },
@@ -115,7 +115,7 @@ export const PROJECTS_EN: Project[] = [
       ["Keeping the plan and the code in sync", "In v1 I rushed to add features, and the plan and the code drifted apart. For v2 I wrote the spec first, then a detailed plan for each feature before building it."],
       ["Planning for outside data to change", "Most of the RSS feeds I planned to use had been shut down or moved. It showed me that a service built on external data has to expect those sources to change."],
       ["Splitting work by role and issue", "We didn't split the work well at the start, so most of the development landed on one person. Next time I'll split it by role and by issue from day one."],
-      ["Measuring the cache", "I didn't measure how much the cache actually cut response time and API cost. Next time I'll measure before and after, so the result is backed by numbers."],
+      ["Measuring the cache", "I didn't measure the cache while building it and only measured it locally later. Next time I'll check the before and after numbers as I build."],
     ],
     meta: [["Period", "2026.09 ~ in progress"], ["Team", "5 people · team lead"], ["Role", "All development (backend · app)"], ["Status", "Rebuild of the GBSW 2026 capstone bronze prize project"]],
     work: [
@@ -142,20 +142,20 @@ export const PROJECTS_EN: Project[] = [
       foot: "Each level marks a different number of terms, so the level is part of the cache key · the cache is shared by everyone, history is saved per user",
     }],
     trouble: [
-      { big: "Once", cap: "AI call per combination", title: "The AI got called again for every conversion of the same article", rows: [
+      { big: "100 → 1", cap: "AI calls for 100 identical requests", title: "The AI got called again for every conversion of the same article", rows: [
         ["Problem", "Even for the same article in the same style, every request called the AI again. Responses were slow and API costs kept adding up."],
         ["Fix", ["Split the cache table from per-user history. At first the key was article + style, but each level marks a different number of terms, so I added the level to the key.", "The cache is checked before crawling the original. On a hit, the server skips crawling and the AI, saves the user's history, and responds right away.", "If two identical requests arrive at once and hit the UNIQUE constraint, the server reads back the cache that was already saved."]],
-        ["Result", "Once an article · style · level combination is converted, it's served without calling the AI."] ] },
+        ["Result", ["100 identical requests now call the AI once instead of 100 times.", "With 10 identical requests at the same moment, 500 errors went from 9 to 0 and duplicate AI calls from 10 to 1.", "On a cache hit, the average response time is 0.02 s instead of 12.0 s.", "All measured locally. Call counts used a fixed stub response. Response times used Claude Opus 5.5 in place of the real AI, 10 runs each."]] ] },
       { big: "4 / 5", cap: "RSS sources not working", title: "4 of the 5 news RSS sources were broken", rows: [
         ["Problem", "Every home category showed up as \"All\", and some outlets' articles weren't coming in at all."],
         ["Cause", "JoongAng Ilbo and MBC had ended their RSS service, Chosun Ilbo and SBS had moved their URLs (404), and Dong-A Ilbo's feed had no category info."],
         ["Fix", ["Checked each source by hand, fixed the Chosun Ilbo and SBS URLs, and dropped JoongAng Ilbo and MBC.", "Dropped Google News, which I'd added as a backup. Its links go through a news.google.com redirect, so I couldn't get the article body.", "Switched Dong-A Ilbo to 6 section feeds and SBS to 3, so the feed URL decides the category.", "Fixed a parsing bug where tags with a colon, like content:encoded, broke the CSS selector."]],
-        ["Result", "Articles now come in sorted into politics, economy, society, culture, sports, and IT. Confirmed 100 from Chosun Ilbo and 29 per section from SBS."] ] },
+        ["Result", ["Articles now come in sorted into politics, economy, society, culture, sports, and IT.", "Replaying the same day's feeds, working feeds went from 3 of 7 to 10 of 12, and articles from news outlet feeds in one run went from 50 to 382.", "With a Chosun Ilbo feed of 100 items where some summaries are empty, the old parser reads 0 and the new one reads 100. (Local, saved feeds replayed)"]] ] },
       { big: "137", cap: "articles removed on the first run", title: "Cleaning up old articles had to keep bookmarks safe", rows: [
         ["Problem", "Collecting every hour kept piling articles into the DB."],
         ["Concern", "Deleting an article could also delete the conversion history and bookmarks linked to it by foreign key. Deleting what users saved goes against the whole point of the library."],
         ["Fix", ["Articles older than a month get deleted, but bookmarked ones are excluded with NOT EXISTS.", "Deletes run in the order view history → cache → conversion history → article, with no schema change.", "The scheduler runs every day at 3 a.m."]],
-        ["Result", "The first run deleted 137 articles. Bookmarked articles were still there after a month."] ] },
+        ["Result", ["The first run deleted 137 articles. Bookmarked articles were still there after a month.", "Rerun on test data with 1,000 month-old articles, it deleted only the 950 without bookmarks and kept all 50 bookmarked ones. (Local)"]] ] },
     ],
   },
   {
@@ -191,7 +191,7 @@ export const PROJECTS_EN: Project[] = [
     ],
     learnings: [
       ["Validating responses with Pydantic", "I defined response models as classes and let FastAPI validate them. The JSON from the AI goes through the same models before it reaches the screen. It's like DTOs with @Valid in Spring, with a lot less code."],
-      ["Parallel API calls with async/await", "Naver Shopping searches go out together with asyncio.gather, so I don't wait on each keyword one by one. Along the way I learned that def runs in a thread pool and async def runs on the event loop."],
+      ["Parallel API calls with async/await", "Naver Shopping searches go out together with asyncio.gather, so I don't wait on each keyword one by one. Against a stub server with a 200 ms delay, 20 searches took 4.28 s one by one and 1.20 s in parallel. Along the way I learned that def runs in a thread pool and async def runs on the event loop."],
       ["File uploads and image responses", "UploadFile and Form take the photo and the inputs in one request. Generated images aren't saved to disk. They go straight back as a StreamingResponse."],
       ["Deciding the structure myself", "Little config and few annotations meant I could build APIs fast, and the Python SDKs made the AI parts easy. But there is no Controller · Service · Repository layout by default. I put off deciding on one, and a single file grew to 993 lines."],
     ],
@@ -218,10 +218,10 @@ export const PROJECTS_EN: Project[] = [
       foot: "The \"visible parts\" from the analysis step limit the shopping categories · product names picked in shopping go into the image prompt, so the image shows the recommended clothes",
     }],
     trouble: [
-      { big: "JSON", cap: "AI responses with broken format", title: "Broken AI responses kept the result screen from loading", rows: [
+      { big: "9 → 2", cap: "responses showing foreign characters", title: "Broken AI responses kept the result screen from loading", rows: [
         ["Problem", "The analysis JSON sometimes came back broken, or Japanese and Hindi characters showed up in the middle of Korean sentences."],
         ["Fix", ["Asked GPT for JSON mode and parsed only the first JSON object in the response.", "Set the order: find fields with characters other than Korean and English, strip those characters, then validate the fields with a Pydantic model before responding.", "On failure it retries once, and photos with no face get their own 400 response."]],
-        ["Result", "Broken responses get filtered out on the server before they reach the screen."] ] },
+        ["Result", ["Broken responses get filtered out on the server before they reach the screen.", "Of 9 test responses with foreign characters mixed in, the ones that reach the screen as-is went from 9 to 2. Responses with broken quotes or commas still fail. (Hand-made test cases)"]] ] },
       { big: "Parts", cap: "recommending what isn't in the photo", title: "It recommended products for body parts not in the photo", rows: [
         ["Problem", "A face-only selfie got shoes and watches recommended."],
         ["Cause", "GPT put together full outfits no matter how much of the body was in the photo."],
