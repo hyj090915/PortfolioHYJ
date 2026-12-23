@@ -142,10 +142,10 @@ export const PROJECTS_EN: Project[] = [
       foot: "Each level marks a different number of terms, so the level is part of the cache key · the cache is shared by everyone, history is saved per user",
     }],
     trouble: [
-      { big: "100 → 1", cap: "AI calls for 100 identical requests", title: "The AI got called again for every conversion of the same article", rows: [
+      { big: "0.02s", cap: "average response on a cache hit (was 12.0s)", title: "The AI got called again for every conversion of the same article", rows: [
         ["Problem", "Even for the same article in the same style, every request called the AI again. Responses were slow and API costs kept adding up."],
         ["Fix", ["Split the cache table from per-user history. At first the key was article + style, but each level marks a different number of terms, so I added the level to the key.", "The cache is checked before crawling the original. On a hit, the server skips crawling and the AI, saves the user's history, and responds right away.", "If two identical requests arrive at once and hit the UNIQUE constraint, the server reads back the cache that was already saved."]],
-        ["Result", ["100 identical requests now call the AI once instead of 100 times.", "With 10 identical requests at the same moment, 500 errors went from 9 to 0 and duplicate AI calls from 10 to 1.", "On a cache hit, the average response time is 0.02 s instead of 12.0 s.", "All measured locally. Call counts used a fixed stub response. Response times used Claude Opus 5.5 in place of the real AI, 10 runs each."]] ] },
+        ["Result", ["Each article · style · level combination calls the AI only the first time.", "With 10 identical requests at the same moment, 500 errors went from 9 to 0 and duplicate AI calls from 10 to 1.", "On a cache hit, the average response time is 0.02 s instead of 12.0 s.", "All measured locally. The concurrency test used a fixed stub response, repeated 5 times. Response times used Claude Opus 5.5 in place of the real AI, 10 runs each."]] ] },
       { big: "4 / 5", cap: "RSS sources not working", title: "4 of the 5 news RSS sources were broken", rows: [
         ["Problem", "Every home category showed up as \"All\", and some outlets' articles weren't coming in at all."],
         ["Cause", "JoongAng Ilbo and MBC had ended their RSS service, Chosun Ilbo and SBS had moved their URLs (404), and Dong-A Ilbo's feed had no category info."],
