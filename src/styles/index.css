@@ -11,7 +11,7 @@
   --display: 'Archivo', 'Pretendard Variable', sans-serif;
   --body: 'Geist', 'Pretendard Variable', -apple-system, sans-serif;
   --gutter: clamp(20px, 4vw, 56px);
-  --max: 1200px;
+  --max: 1280px;
   --wrap: calc(var(--max) + 2 * var(--gutter));
   color-scheme: dark;
 }
@@ -40,10 +40,10 @@ html[lang="en"] :is(p, li, dd) { text-wrap: pretty; }
 .billboard, .projects, .section, .project-page { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 .eyebrow { font: 600 14px/1.4 var(--body); letter-spacing: .04em; color: var(--ink-2); }
 .section-title {
-  margin-bottom: 32px; font: 900 clamp(32px, 4vw, 48px)/1 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em;
+  margin-bottom: 40px; font: 900 clamp(36px, 4.6vw, 60px)/1 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em;
 }
-html[lang="ko"] .section-title { font: 800 clamp(26px, 3vw, 34px)/1.2 var(--body); text-transform: none; letter-spacing: -.01em; }
-.sub-title { margin: 56px 0 16px; font: 700 18px/1.4 var(--body); }
+html[lang="ko"] .section-title { font: 800 clamp(28px, 3.4vw, 42px)/1.2 var(--body); text-transform: none; letter-spacing: -.01em; }
+.sub-title { margin: 64px 0 20px; font: 700 clamp(20px, 1.8vw, 24px)/1.4 var(--body); }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px;
   border: 0; border-radius: 6px; font: 700 15px var(--body); white-space: nowrap; transition: background 150ms, transform 150ms;
@@ -53,9 +53,9 @@ html[lang="ko"] .section-title { font: 800 clamp(26px, 3vw, 34px)/1.2 var(--body
 
 /* 정보 표: 왼쪽 항목, 오른쪽 내용, 가는 줄로만 구분 */
 .plain-table { border-top: 1px solid var(--line); }
-.plain-table > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.plain-table dt { font: 600 15px/1.6 var(--body); color: var(--ink-2); }
-.plain-table dd { font-size: 16px; line-height: 1.7; }
+.plain-table > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.plain-table dt { font: 600 16px/1.65 var(--body); color: var(--ink-2); }
+.plain-table dd { font-size: 18px; line-height: 1.7; }
 .plain-table dd p + p { margin-top: 6px; }
 .dash-list li { position: relative; padding-left: 18px; }
 .dash-list li + li { margin-top: 6px; }
@@ -84,24 +84,24 @@ html[lang="ko"] .section-title { font: 800 clamp(26px, 3vw, 34px)/1.2 var(--body
 .billboard-title {
   margin-top: 14px; font: 900 clamp(64px, 11vw, 160px)/.88 var(--display); font-stretch: 72%; text-transform: uppercase; letter-spacing: -.01em;
 }
-.billboard-intro { margin-top: 24px; max-width: 34em; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.7; color: var(--ink-2); }
+.billboard-intro { margin-top: 28px; max-width: 34em; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.7; color: var(--ink-2); }
 .billboard .btn { align-self: flex-start; margin-top: 36px; }
 
-.projects { padding-top: 32px; padding-bottom: 96px; scroll-margin-top: 72px; }
+.projects { padding-top: 32px; padding-bottom: 80px; scroll-margin-top: 72px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
 .card { display: flex; flex-direction: column; gap: 18px; }
 .card-art { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #ececef; }
 .card-art img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
-.card h3 { font: 900 30px/1 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em; }
-.card p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.card h3 { font: 900 clamp(30px, 2.8vw, 38px)/1 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em; }
+.card p { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 @media (hover: hover) and (pointer: fine) {
   .card:hover .card-art img { transform: scale(1.03); }
   .card:hover h3 { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 }
 
-.section { padding-top: 96px; padding-bottom: 96px; }
+.section { padding-top: 80px; padding-bottom: 80px; }
 .award-list { border-top: 1px solid var(--line); }
-.award-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.award-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
 .award-list time { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .award-result { font-weight: 700; text-align: right; }
 .award-extra { margin-top: 48px; }
@@ -121,16 +121,16 @@ html[lang="ko"] .contact-title { font: 800 clamp(32px, 4.6vw, 56px)/1.25 var(--b
 .back-link:hover { color: var(--ink); }
 .project-title { font: 900 clamp(56px, 9vw, 128px)/.9 var(--display); font-stretch: 72%; text-transform: uppercase; }
 html[lang="ko"] .project-title { font-stretch: 80%; }
-.project-lead { margin-top: 24px; max-width: 38em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.7; color: var(--ink-2); }
-.project-stack { margin-top: 16px; font-size: 15px; color: var(--ink-2); }
+.project-lead { margin-top: 28px; max-width: 38em; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.7; color: var(--ink-2); }
+.project-stack { margin-top: 18px; font-size: 17px; color: var(--ink-2); }
 .project-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 .d-sec { padding-top: 96px; scroll-margin-top: 88px; }
 .overview { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.overview-text p { font-size: 18px; line-height: 1.8; color: var(--ink-2); }
+.overview-text p { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.8; color: var(--ink-2); }
 .overview-text p + p { margin-top: 16px; }
 .overview .plain-table > div { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 14px 0; }
-.overview .plain-table dd { font-size: 15px; }
+.overview .plain-table dd { font-size: 17px; }
 
 .next-project { display: block; margin: 120px 0 0; padding: 0 0 120px; }
 .next-project span { display: block; font: 600 14px var(--body); color: var(--ink-2); }
@@ -158,31 +158,29 @@ html[lang="ko"] .project-title { font-stretch: 80%; }
 /* roles · flow: 상자 대신 위쪽 줄 하나 */
 .roles { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .role-c { padding-top: 16px; border-top: 1px solid var(--line-strong); }
-.role-c h5 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font: 700 16px var(--body); }
-.role-c h5 small { font: 500 13px var(--body); color: var(--ink-2); }
+.role-c h5 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font: 700 18px var(--body); }
+.role-c h5 small { font: 500 14px var(--body); color: var(--ink-2); }
 .role-c ul { margin-top: 10px; display: grid; gap: 4px; }
-.role-c li { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.role-c li { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 
 .flow { margin-top: 56px; }
-.flow-head h3 { margin-bottom: 16px; font: 700 18px/1.4 var(--body); }
-.steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 20px; overflow-x: auto; padding-bottom: 8px; }
+.flow-head h3 { margin-bottom: 20px; font: 700 clamp(20px, 1.8vw, 24px)/1.4 var(--body); }
+.steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 20px; overflow-x: auto; padding-bottom: 8px; }
 .step { padding-top: 14px; border-top: 1px solid var(--line-strong); }
 .step.branch { border-top-style: dashed; }
-.step .n { font: 600 13px var(--body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.step h5 { margin-top: 6px; font: 700 16px/1.4 var(--body); }
-.step p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.step .n { font: 600 14px var(--body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.step h5 { margin-top: 8px; font: 700 18px/1.4 var(--body); }
+.step p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 
-/* troubleshooting: 큰 숫자가 이 페이지의 유일한 강조 */
+/* troubleshooting */
 .episodes { border-top: 1px solid var(--line); }
-.episode { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding: 48px 0; border-bottom: 1px solid var(--line); }
-.episode-no { font: 600 13px var(--body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.episode-big { display: block; margin-top: 10px; font: 900 clamp(48px, 5vw, 72px)/.95 var(--display); font-stretch: 75%; }
-.episode-main h3 { font: 700 clamp(21px, 2.2vw, 26px)/1.4 var(--body); letter-spacing: -.01em; }
-.episode-main dl { margin-top: 24px; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px 20px; }
-.episode-main dt { font: 600 14px/1.75 var(--body); color: var(--ink-2); }
-.episode-main dd { font-size: 16px; line-height: 1.75; color: var(--ink-2); }
+.episode { padding: 56px 0; border-bottom: 1px solid var(--line); }
+.episode-main h3 { font: 700 clamp(24px, 2.6vw, 34px)/1.35 var(--body); letter-spacing: -.01em; }
+.episode-main dl { margin-top: 28px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px 32px; }
+.episode-main dt { font: 600 16px/1.75 var(--body); color: var(--ink-2); }
+.episode-main dd { font-size: 18px; line-height: 1.75; color: var(--ink-2); }
 .episode-main dd li { position: relative; padding-left: 18px; }
-.episode-main dd li + li { margin-top: 6px; }
+.episode-main dd li + li { margin-top: 8px; }
 .episode-main dd li::before { content: '–'; position: absolute; left: 0; color: var(--muted); }
 .episode-main .res { color: var(--ink); font-weight: 600; }
 
@@ -200,11 +198,11 @@ html[lang="ko"] .project-title { font-stretch: 80%; }
 .screen-stage img { width: 100%; height: 100%; object-fit: contain; }
 .screen-stage.is-portrait { background: #1a1a1d; }
 .screen-expand { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; padding: 8px 10px; border-radius: 6px; background: #0b0b0cd9; color: var(--ink); font: 700 12px var(--body); }
-.screen-copy h3 { font: 700 24px/1.3 var(--body); }
-.screen-copy p { margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+.screen-copy h3 { font: 700 clamp(24px, 2.2vw, 30px)/1.3 var(--body); }
+.screen-copy p { margin-top: 14px; font-size: 18px; line-height: 1.7; color: var(--ink-2); }
 .screen-detail { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-.screen-detail h4 { font: 700 15px var(--body); }
-.screen-detail p { margin-top: 8px; font-size: 15px; }
+.screen-detail h4 { font: 700 16px var(--body); }
+.screen-detail p { margin-top: 8px; font-size: 17px; }
 .screen-navigation { display: flex; gap: 10px; margin-top: 24px; }
 .screen-navigation button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; font-size: 18px; }
 .screen-navigation button:hover { border-color: var(--ink); }
@@ -227,7 +225,6 @@ html[lang="ko"] .project-title { font-stretch: 80%; }
   .overview { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .screen-main { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .episode { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 72px; }
@@ -242,6 +239,8 @@ html[lang="ko"] .project-title { font-stretch: 80%; }
   .project-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .section { padding-top: 72px; padding-bottom: 72px; }
   .plain-table > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; }
+  .plain-table dd { font-size: 16px; }
+  .card p, .award-list li { font-size: 16px; }
   .award-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .award-list time { grid-column: 1 / -1; font-size: 14px; }
   .contact { padding-top: 88px; padding-bottom: 88px; }
@@ -252,7 +251,7 @@ html[lang="ko"] .project-title { font-stretch: 80%; }
   .roles { grid-template-columns: minmax(0, 1fr); }
   .episode { padding: 36px 0; }
   .episode-main dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .episode-main dd { margin-bottom: 14px; font-size: 15px; }
+  .episode-main dd { margin-bottom: 14px; font-size: 16px; }
   .next-project { margin-top: 88px; padding-bottom: 88px; }
   .arch { padding: 16px; }
   .arch > svg { display: none; }

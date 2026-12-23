@@ -70,17 +70,17 @@ export const PROJECTS_EN: Project[] = [
       foot: "If rejected, the requester gets notified · admins can also give points directly, or to many students at once",
     }],
     trouble: [
-      { big: "22GB", cap: "nginx logs before cleanup", title: "Logs filled up the server disk", rows: [
+      { title: "Logs filled up the server disk", rows: [
         ["Problem", "A few hours after the first deploy, responses got slow. The disk was full."],
         ["Cause", "nginx logs had been piling up with no rotation and reached 22GB."],
         ["Fix", ["Set up logrotate for the nginx logs.", "App request logs are now split by date, gzipped, and kept for 90 days. Once they pass 2GB in total, the oldest go first.", "Moved log writes to @Async so they don't slow down responses. @Async doesn't apply to calls inside the same class, so I moved the logging into its own bean."]],
         ["Result", "The disk hasn't filled up since."] ] },
-      { big: "192%", cap: "nginx CPU usage", title: "Bot traffic hit right after the IP changed", rows: [
+      { title: "Bot traffic hit right after the IP changed", rows: [
         ["Problem", "After the EC2 IP changed, the site slowed down and nginx CPU went up to 192%."],
         ["Cause", "Automated scanners flooded the new IP and kept keep-alive connections open."],
         ["Fix", ["Put the Cloudflare proxy in front to hide the server IP and turned on Bot Fight Mode.", "Repeated requests get blocked automatically with nginx rate limiting and fail2ban.", "Cut keepalive_timeout to 3s and keepalive_requests to 50 so connections close sooner."]],
         ["Result", "Bot requests now get filtered at Cloudflare before they reach the server."] ] },
-      { big: "56 / 63", cap: "APIs blocked for unchanged passwords", title: "An account still on its default password was misused", rows: [
+      { title: "An account still on its default password was misused", rows: [
         ["Problem", "Someone logged into an account that still had its default password and sent abnormal requests."],
         ["Response", ["Checked the access times and paths in the request logs and shared them with the school.", "Froze student posting during the investigation, then removed the board and complaint features.", "A password-change modal on the frontend could be bypassed with dev tools. I added an account status filter after JWT auth, so the server blocks API access for accounts that haven't changed the default password.", "I also fixed the shared default password. When an account is created or reset, it gets a random 10-character password sent to the owner's phone by text. If the reset text fails to send, it rolls back and keeps the old password."]],
         ["Result", ["For accounts that haven't changed the default password, the server now blocks 56 of 63 APIs. Only 7, like login and password change, stay open. Before the filter, it blocked 0. (Checked locally by calling every API once)", "The shared default password became a random 10-character one per account, about 3.03 × 10¹⁷ possibilities. An integration test confirms the old password stays if the reset text fails to send."]],
@@ -142,16 +142,16 @@ export const PROJECTS_EN: Project[] = [
       foot: "Each level marks a different number of terms, so the level is part of the cache key · the cache is shared by everyone, history is saved per user",
     }],
     trouble: [
-      { big: "0.02s", cap: "average response on a cache hit (was 12.0s)", title: "The AI got called again for every conversion of the same article", rows: [
+      { title: "The AI got called again for every conversion of the same article", rows: [
         ["Problem", "Even for the same article in the same style, every request called the AI again. Responses were slow and API costs kept adding up."],
         ["Fix", ["Split the cache table from per-user history. At first the key was article + style, but each level marks a different number of terms, so I added the level to the key.", "The cache is checked before crawling the original. On a hit, the server skips crawling and the AI, saves the user's history, and responds right away.", "If two identical requests arrive at once and hit the UNIQUE constraint, the server reads back the cache that was already saved."]],
         ["Result", ["Each article · style · level combination calls the AI only the first time.", "With 10 identical requests at the same moment, 500 errors went from 9 to 0 and duplicate AI calls from 10 to 1.", "On a cache hit, the average response time is 0.02 s instead of 12.0 s.", "All measured locally. The concurrency test used a fixed stub response, repeated 5 times. Response times used Claude Opus 5.5 in place of the real AI, 10 runs each."]] ] },
-      { big: "4 / 5", cap: "RSS sources not working", title: "4 of the 5 news RSS sources were broken", rows: [
+      { title: "4 of the 5 news RSS sources were broken", rows: [
         ["Problem", "Every home category showed up as \"All\", and some outlets' articles weren't coming in at all."],
         ["Cause", "JoongAng Ilbo and MBC had ended their RSS service, Chosun Ilbo and SBS had moved their URLs (404), and Dong-A Ilbo's feed had no category info."],
         ["Fix", ["Checked each source by hand, fixed the Chosun Ilbo and SBS URLs, and dropped JoongAng Ilbo and MBC.", "Dropped Google News, which I'd added as a backup. Its links go through a news.google.com redirect, so I couldn't get the article body.", "Switched Dong-A Ilbo to 6 section feeds and SBS to 3, so the feed URL decides the category.", "Fixed a parsing bug where tags with a colon, like content:encoded, broke the CSS selector."]],
         ["Result", ["Articles now come in sorted into politics, economy, society, culture, sports, and IT.", "Replaying the same day's feeds, working feeds went from 3 of 7 to 10 of 12, and articles from news outlet feeds in one run went from 50 to 382.", "With a Chosun Ilbo feed of 100 items where some summaries are empty, the old parser reads 0 and the new one reads 100. (Local, saved feeds replayed)"]] ] },
-      { big: "137", cap: "articles removed on the first run", title: "Cleaning up old articles had to keep bookmarks safe", rows: [
+      { title: "Cleaning up old articles had to keep bookmarks safe", rows: [
         ["Problem", "Collecting every hour kept piling articles into the DB."],
         ["Concern", "Deleting an article could also delete the conversion history and bookmarks linked to it by foreign key. Deleting what users saved goes against the whole point of the library."],
         ["Fix", ["Articles older than a month get deleted, but bookmarked ones are excluded with NOT EXISTS.", "Deletes run in the order view history → cache → conversion history → article, with no schema change.", "The scheduler runs every day at 3 a.m."]],
@@ -218,16 +218,16 @@ export const PROJECTS_EN: Project[] = [
       foot: "The \"visible parts\" from the analysis step limit the shopping categories · product names picked in shopping go into the image prompt, so the image shows the recommended clothes",
     }],
     trouble: [
-      { big: "9 → 2", cap: "responses showing foreign characters", title: "Broken AI responses kept the result screen from loading", rows: [
+      { title: "Broken AI responses kept the result screen from loading", rows: [
         ["Problem", "The analysis JSON sometimes came back broken, or Japanese and Hindi characters showed up in the middle of Korean sentences."],
         ["Fix", ["Asked GPT for JSON mode and parsed only the first JSON object in the response.", "Set the order: find fields with characters other than Korean and English, strip those characters, then validate the fields with a Pydantic model before responding.", "On failure it retries once, and photos with no face get their own 400 response."]],
         ["Result", ["Broken responses get filtered out on the server before they reach the screen.", "Of 9 test responses with foreign characters mixed in, the ones that reach the screen as-is went from 9 to 2. Responses with broken quotes or commas still fail. (Hand-made test cases)"]] ] },
-      { big: "Parts", cap: "recommending what isn't in the photo", title: "It recommended products for body parts not in the photo", rows: [
+      { title: "It recommended products for body parts not in the photo", rows: [
         ["Problem", "A face-only selfie got shoes and watches recommended."],
         ["Cause", "GPT put together full outfits no matter how much of the body was in the photo."],
         ["Fix", ["The analysis now also returns the visible parts: face, neck, upper body, wrist and arm, lower body, shoes.", "The server keeps a list of allowed categories per part, and keywords and styling tips stay inside it. If only the face shows, there are no products, just hair and glasses tips.", "Naver Shopping searches run in parallel with asyncio.gather and a 5s timeout. Failed items are dropped and the rest is returned."]],
         ["Result", "It only recommends products for what's actually in the photo."] ] },
-      { big: "Face", cap: "faces changing in generated images", title: "Faces changed in the styled images", rows: [
+      { title: "Faces changed in the styled images", rows: [
         ["Problem", "Generated style images made the face look like someone else, or turned it into a drawing."],
         ["Fix", ["Rewrote the prompt in five parts: force photorealism · keep the face · style to apply · what not to change · quality and framing.", "Put the real product names picked in shopping into the prompt, so the recommended clothes show up in the image."]] ] },
     ],

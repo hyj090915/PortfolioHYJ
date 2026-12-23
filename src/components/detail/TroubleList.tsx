@@ -16,16 +16,12 @@ function Row({ row: [label, value] }: { row: TroubleRow }) {
   );
 }
 
-/** 트러블슈팅을 에피소드처럼: 번호 · 큰 숫자 · 제목 · 문제→원인→해결→결과 */
+/** 트러블슈팅: 제목 · 문제→원인→해결→결과 */
 export default function TroubleList({ items }: { items: Trouble[] }) {
   return (
     <ol className="episodes">
       {items.map((tr, i) => (
         <li key={tr.title} id={`episode-${i + 1}`} className="episode">
-          <div className="episode-side">
-            <span className="episode-no">{String(i + 1).padStart(2, '0')}</span>
-            <strong className="episode-big">{tr.big}</strong>
-          </div>
           <div className="episode-main">
             <h3>{tr.title}</h3>
             <dl>{tr.rows.map((r) => <Row key={r[0]} row={r} />)}</dl>
