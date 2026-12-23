@@ -7,6 +7,8 @@ export interface Profile {
   name: string;
   role: string;
   intro: string;
+  /** 첫 화면 이름 옆 짧은 이력 [항목, 내용] */
+  cv: [label: string, value: string][];
   email: string;
   links: readonly (readonly [label: string, href: string])[];
   awards: Award[];
@@ -35,6 +37,12 @@ export const PROFILES: Record<Lang, Profile> = {
     name: 'Yejun Han',
     role: 'Full-Stack Developer · Spring Boot',
     intro: 'When I imagine something, I build it right away, put it in front of people, and keep running it. I work across Spring Boot servers, React web apps, and Flutter apps, and I care most about login, access control, and keeping user data safe.',
+    cv: [
+      ['School', 'Gyeongbuk Software Meister High School, Software Development (2025–2028)'],
+      ['Club', 'Co-founded A-END, an AI + backend study club'],
+      ['Roles', 'Dormitory president · Head of the school band'],
+      ['Organizing', 'Ieum Conference, a student speaker series · APC Hackathon'],
+    ],
     email: 'hyj090915@gmail.com',
     links: LINKS,
     awards: [
@@ -63,6 +71,12 @@ export const PROFILES: Record<Lang, Profile> = {
     name: '한예준',
     role: 'Full-Stack Developer · Spring Boot',
     intro: '상상한 게 있으면 바로 만들고, 사람들에게 내놓고, 계속 운영합니다. Spring Boot 서버, React 웹, Flutter 앱을 오가며 개발하고, 그중에서도 로그인, 권한, 사용자 데이터 보호를 가장 중요하게 생각합니다.',
+    cv: [
+      ['학교', '경북소프트웨어마이스터고 소프트웨어개발과 (2025~2028)'],
+      ['동아리', 'A-END (AI + 백엔드) 공동 창설'],
+      ['교내 역할', '기숙사 회장 · 밴드부 부장'],
+      ['행사 운영', '이음컨퍼런스 (교내 연사 컨퍼런스) · APC 해커톤'],
+    ],
     email: 'hyj090915@gmail.com',
     links: LINKS,
     awards: [
