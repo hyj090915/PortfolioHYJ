@@ -80,16 +80,13 @@ html[lang="ko"] .section-title { font: 800 clamp(28px, 3.4vw, 42px)/1.2 var(--bo
 .lang-toggle:hover { border-color: var(--ink); }
 
 /* ───────── home ───────── */
-.billboard { min-height: min(86svh, 820px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 48px 72px; align-content: end; align-items: end; padding-top: 140px; padding-bottom: 96px; }
-.billboard-main { display: flex; flex-direction: column; }
-.billboard-cv { border-top: 1px solid var(--line-strong); }
-.billboard-cv > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.billboard-cv dt { font: 600 14px/1.6 var(--body); color: var(--ink-2); }
-.billboard-cv dd { font-size: 16px; line-height: 1.6; }
+.billboard { min-height: min(86svh, 820px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 140px; padding-bottom: 96px; }
 .billboard-title {
-  margin-top: 14px; font: 900 clamp(64px, 9.5vw, 136px)/.88 var(--display); font-stretch: 72%; text-transform: uppercase; letter-spacing: -.01em;
+  margin-top: 14px; font: 900 clamp(64px, 11vw, 160px)/.88 var(--display); font-stretch: 72%; text-transform: uppercase; letter-spacing: -.01em;
 }
-.billboard-intro { margin-top: 28px; max-width: 34em; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.7; color: var(--ink-2); }
+.billboard-headline { margin-top: 32px; max-width: 20em; font: 700 clamp(26px, 3vw, 40px)/1.25 var(--body); letter-spacing: -.015em; }
+.billboard-points { margin-top: 20px; display: grid; gap: 8px; max-width: 40em; }
+.billboard-points p { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: var(--ink-2); }
 .billboard .btn { align-self: flex-start; margin-top: 36px; }
 
 .projects { padding-top: 32px; padding-bottom: 80px; scroll-margin-top: 72px; }
@@ -226,8 +223,6 @@ html[lang="ko"] .project-title { font-stretch: 80%; }
 
 /* ───────── responsive ───────── */
 @media (max-width: 1000px) {
-  .billboard { grid-template-columns: minmax(0, 1fr); }
-  .billboard-cv { max-width: 640px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .overview { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

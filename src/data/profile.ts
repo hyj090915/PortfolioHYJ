@@ -6,9 +6,10 @@ export type Award = [date: string, title: string, result: string];
 export interface Profile {
   name: string;
   role: string;
-  intro: string;
-  /** 첫 화면 이름 옆 짧은 이력 [항목, 내용] */
-  cv: [label: string, value: string][];
+  /** 이름 밑 한 줄 (가장 크게) */
+  headline: string;
+  /** 한 줄 밑 짧은 문장들 */
+  points: string[];
   email: string;
   links: readonly (readonly [label: string, href: string])[];
   awards: Award[];
@@ -36,12 +37,10 @@ export const PROFILES: Record<Lang, Profile> = {
   en: {
     name: 'Yejun Han',
     role: 'Full-Stack Developer · Spring Boot',
-    intro: 'When I imagine something, I build it right away, put it in front of people, and keep running it. I work across Spring Boot servers, React web apps, and Flutter apps, and I care most about login, access control, and keeping user data safe.',
-    cv: [
-      ['School', 'Gyeongbuk Software Meister High School, Software Development (2025–2028)'],
-      ['Club', 'Co-founded A-END, an AI + backend study club'],
-      ['Roles', 'Dormitory president · Head of the school band'],
-      ['Organizing', 'Ieum Conference, a student speaker series · APC Hackathon'],
+    headline: 'I build what I imagine, ship it, and keep it running.',
+    points: [
+      'From Spring Boot servers to React web and Flutter apps, I build the whole service myself.',
+      'What I care about most is login, access control, and keeping user data safe.',
     ],
     email: 'hyj090915@gmail.com',
     links: LINKS,
@@ -70,12 +69,10 @@ export const PROFILES: Record<Lang, Profile> = {
   ko: {
     name: '한예준',
     role: 'Full-Stack Developer · Spring Boot',
-    intro: '상상한 게 있으면 바로 만들고, 사람들에게 내놓고, 계속 운영합니다. Spring Boot 서버, React 웹, Flutter 앱을 오가며 개발하고, 그중에서도 로그인, 권한, 사용자 데이터 보호를 가장 중요하게 생각합니다.',
-    cv: [
-      ['학교', '경북소프트웨어마이스터고 소프트웨어개발과 (2025~2028)'],
-      ['동아리', 'A-END (AI + 백엔드) 공동 창설'],
-      ['교내 역할', '기숙사 회장 · 밴드부 부장'],
-      ['행사 운영', '이음컨퍼런스 (교내 연사 컨퍼런스) · APC 해커톤'],
+    headline: '상상한 건 바로 만들고, 내놓고, 끝까지 운영합니다.',
+    points: [
+      'Spring Boot 서버부터 React 웹, Flutter 앱까지 서비스 전체를 직접 만듭니다.',
+      '그중 가장 신경 쓰는 건 로그인, 권한, 사용자 데이터 보호입니다.',
     ],
     email: 'hyj090915@gmail.com',
     links: LINKS,
