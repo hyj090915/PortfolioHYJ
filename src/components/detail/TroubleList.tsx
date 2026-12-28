@@ -16,18 +16,21 @@ function Row({ row: [label, value] }: { row: TroubleRow }) {
   );
 }
 
-/** 트러블슈팅: 제목 · 문제→원인→해결→결과 */
 export default function TroubleList({ items }: { items: Trouble[] }) {
   return (
-    <ol className="episodes">
-      {items.map((tr, i) => (
-        <li key={tr.title} id={`episode-${i + 1}`} className="episode">
-          <div className="episode-main">
-            <h3>{tr.title}</h3>
-            <dl>{tr.rows.map((r) => <Row key={r[0]} row={r} />)}</dl>
+    <div className="ts">
+      {items.map((t) => (
+        <article key={t.title}>
+          <div>
+            <div className="big">{t.big}</div>
+            <div className="big-cap">{t.cap}</div>
           </div>
-        </li>
+          <div>
+            <h3>{t.title}</h3>
+            <dl>{t.rows.map((r) => <Row key={r[0]} row={r} />)}</dl>
+          </div>
+        </article>
       ))}
-    </ol>
+    </div>
   );
 }

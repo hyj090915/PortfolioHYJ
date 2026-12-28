@@ -18,6 +18,7 @@ export default function FlowSteps({ flow }: { flow: Flow }) {
           </div>
         ))}
       </div>
+      <div className="flow-foot">{flow.foot}</div>
     </div>
   );
 }

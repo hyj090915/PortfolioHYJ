@@ -46,6 +46,9 @@ export type Role = [name: string, note: string, items: string[]];
 export type TroubleRow = [label: string, value: string | string[] | null];
 
 export interface Trouble {
+  /** 왼쪽에 크게 박히는 숫자/키워드 */
+  big: string;
+  cap: string;
   title: string;
   rows: TroubleRow[];
 }
